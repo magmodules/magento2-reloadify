@@ -9,7 +9,7 @@
     "docs": "node scripts/e2e-tests-md.mjs > ../../E2E-TESTS.md"
   },
   "devDependencies": {
-    "@playwright/test": "1.49.1",
+    "@playwright/test": "1.65.2",
     "@types/node": "20.17.10",
     "typescript": "5.7.2"
   }
