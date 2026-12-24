@@ -27,6 +27,9 @@
             <pwa>
                 <base_url>frontend</base_url>
             </pwa>
+            <cart_restore>
+                <undated_links_valid_until>0</undated_links_valid_until>
+            </cart_restore>
         </magmodules_reloadify>
     </default>
 </config>

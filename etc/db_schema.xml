@@ -32,4 +32,39 @@
             <column name="entity_id"/>
         </constraint>
     </table>
+    <!-- Which cart a restored copy was made from -->
+    <table name="reloadify_cart_copy" engine="innodb" resource="checkout" comment="Reloadify Cart Copy Table">
+        <column name="quote_id"
+                xsi:type="int"
+                nullable="false"
+                unsigned="true"
+                identity="false"
+                comment="Quote ID of the copy"/>
+        <column name="source_quote_id"
+                xsi:type="int"
+                nullable="false"
+                unsigned="true"
+                identity="false"
+                comment="Quote ID of the original cart"/>
+        <constraint referenceId="PRIMARY" xsi:type="primary">
+            <column name="quote_id"/>
+        </constraint>
+        <constraint referenceId="RELOADIFY_CART_COPY_SOURCE_QUOTE_ID_QUOTE_ENTITY_ID"
+                    xsi:type="foreign"
+                    table="reloadify_cart_copy"
+                    column="source_quote_id"
+                    referenceTable="quote"
+                    referenceColumn="entity_id"
+                    onDelete="CASCADE"/>
+        <constraint referenceId="RELOADIFY_CART_COPY_QUOTE_ID_QUOTE_ENTITY_ID"
+                    xsi:type="foreign"
+                    table="reloadify_cart_copy"
+                    column="quote_id"
+                    referenceTable="quote"
+                    referenceColumn="entity_id"
+                    onDelete="CASCADE"/>
+        <index referenceId="RELOADIFY_CART_COPY_SOURCE_QUOTE_ID" indexType="btree">
+            <column name="source_quote_id"/>
+        </index>
+    </table>
 </schema>

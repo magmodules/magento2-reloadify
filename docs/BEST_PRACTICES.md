@@ -22,6 +22,8 @@ These are the recommended ways to configure [Reloadify](https://www.magmodules.e
 
 ❌ Don't disable the module while Reloadify campaigns are active - breaks email links
 
+❌ Don't change the `SameSite` setting of the session cookie - restore links are made for Magento's default, `Lax`
+
 ❌ Don't map the same Magento attribute to multiple Reloadify fields
 
 ❌ Don't use full-size product images - medium resolution (300-600px) loads faster in emails
@@ -75,7 +77,7 @@ PWA Settings:
 **Your PWA needs to:**
 1. Accept the `?id={encrypted_quote_id}` parameter
 2. Call the Reloadify cart restore API endpoint
-3. Rebuild the cart session in your frontend
+3. Rebuild the cart session in your frontend with the cart ID from the response - a restored cart can be a copy with a new ID
 
 **Result:** Abandoned cart emails link to your PWA instead of Magento frontend.
 

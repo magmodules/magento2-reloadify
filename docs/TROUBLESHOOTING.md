@@ -120,7 +120,7 @@ Reloadify only syncs visible, enabled products by default. This is usually what 
 - "Quote does not exist" message
 
 **Solution:**
-1. Check if quote still exists in database (quotes expire)
+1. Check if the link is older than 30 days (links expire) and if the quote still exists in database (quotes expire)
 2. Verify the link format matches your setup:
    - Standard Magento: `/reloadify/cart/restore?id={encrypted}`
    - PWA: Your custom URL with `?id={encrypted}`

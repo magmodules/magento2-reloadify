@@ -146,7 +146,9 @@ Your PWA's cart restore endpoint.
 https://your-pwa.com/restore-cart?id={encrypted_quote_id}
 ```
 
-Your PWA then calls the Reloadify API to restore the cart session.
+Your PWA then calls the Reloadify API to restore the cart session. Without a customer token the response leaves out the customer's name, e-mail address and addresses.
+
+**Expiry:** A restore link works for 30 days after Reloadify retrieved it.
 
 **Store view configuration:** If you use store codes in URLs, configure different PWA URLs per store view.
 

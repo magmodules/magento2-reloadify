@@ -18,6 +18,8 @@ use Magmodules\Reloadify\Service\Cart\QuoteRestorer;
 
 /**
  * Restore previously abandoned quote into checkout session.
+ *
+ * Opened from a link in an e-mail, so it answers a GET request without a form key.
  */
 class Restore extends Action
 {

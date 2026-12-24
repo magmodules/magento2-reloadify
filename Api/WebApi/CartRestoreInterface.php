@@ -12,6 +12,8 @@ interface CartRestoreInterface
     /**
      * Restore a quote using encrypted ID
      *
+     * Only a caller with a customer token gets the customer and the addresses in the answer.
+     *
      * @param string $encryptedId
      * @return \Magento\Quote\Api\Data\CartInterface
      */

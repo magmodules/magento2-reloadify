@@ -32,7 +32,9 @@ class ConfigDefaultsTest extends TestCase
      * Full paths the module writes itself and reads back without an admin field (a generation
      * result, a stored token). Name them here, one per line, so the gate keeps checking the rest.
      */
-    private const ALLOWED_PATHS = [];
+    private const ALLOWED_PATHS = [
+        'magmodules_reloadify/cart_restore/undated_links_valid_until',
+    ];
 
     public function testEveryDefaultHasADeclaredField(): void
     {

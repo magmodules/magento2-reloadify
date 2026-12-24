@@ -10,13 +10,13 @@ namespace Magmodules\Reloadify\Service\WebApi;
 use Magento\Catalog\Model\Product\Type;
 use Magento\Framework\Api\SearchCriteria\CollectionProcessorInterface;
 use Magento\Framework\Api\SearchCriteriaInterface;
-use Magento\Framework\Encryption\EncryptorInterface;
 use Magento\Quote\Model\Quote;
 use Magento\Quote\Model\Quote\Item;
 use Magento\Quote\Model\ResourceModel\Quote\Collection;
 use Magento\Quote\Model\ResourceModel\Quote\CollectionFactory;
 use Magmodules\Reloadify\Api\Config\RepositoryInterface as ConfigRepository;
 use Magmodules\Reloadify\Model\Config\Source\BaseUrl;
+use Magmodules\Reloadify\Service\Cart\RecoveryToken;
 
 /**
  * Cart web API service class
@@ -39,13 +39,13 @@ class Cart
      * Cart constructor.
      *
      * @param CollectionFactory $quoteCollectionFactory
-     * @param EncryptorInterface $encryptor
+     * @param RecoveryToken $recoveryToken
      * @param CollectionProcessorInterface $collectionProcessor
      * @param ConfigRepository $configRepository
      */
     public function __construct(
         private readonly CollectionFactory $quoteCollectionFactory,
-        private readonly EncryptorInterface $encryptor,
+        private readonly RecoveryToken $recoveryToken,
         private readonly CollectionProcessorInterface $collectionProcessor,
         private readonly ConfigRepository $configRepository
     ) {
@@ -131,11 +131,11 @@ class Cart
     {
         if ($this->configRepository->getPwaBaseUrl($storeId) == BaseUrl::PWA) {
             $pwaUrl = $this->configRepository->getBaseUrl($storeId);
-            return $pwaUrl . '?id=' . urlencode($this->encryptor->encrypt($quoteId));
+            return $pwaUrl . '?id=' . urlencode($this->recoveryToken->create((int)$quoteId));
         }
 
         $storeUrl = $this->configRepository->getBaseUrlStore($storeId);
-        return $storeUrl . 'reloadify/cart/restore/?id=' . urlencode($this->encryptor->encrypt($quoteId));
+        return $storeUrl . 'reloadify/cart/restore/?id=' . urlencode($this->recoveryToken->create((int)$quoteId));
     }
 
     /**
