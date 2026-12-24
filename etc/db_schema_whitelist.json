@@ -9,5 +9,19 @@
         "constraint": {
             "PRIMARY": true
         }
+    },
+    "reloadify_cart_copy": {
+        "column": {
+            "quote_id": true,
+            "source_quote_id": true
+        },
+        "index": {
+            "RELOADIFY_CART_COPY_SOURCE_QUOTE_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "RELOADIFY_CART_COPY_SOURCE_QUOTE_ID_QUOTE_ENTITY_ID": true,
+            "RELOADIFY_CART_COPY_QUOTE_ID_QUOTE_ENTITY_ID": true
+        }
     }
 }

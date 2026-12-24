@@ -143,6 +143,14 @@ class Repository implements ConfigRepositoryInterface
     }
 
     /**
+     * @inheritDoc
+     */
+    public function getUndatedLinksValidUntil(): int
+    {
+        return (int)$this->scopeConfig->getValue(self::XML_PATH_UNDATED_LINKS_VALID_UNTIL);
+    }
+
+    /**
      * Support link for extension.
      *
      * @return string

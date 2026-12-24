@@ -21,6 +21,7 @@ interface RepositoryInterface
 
     /* General */
     public const XML_PATH_EXTENSION_ENABLE = '%s/general/enable';
+    public const XML_PATH_UNDATED_LINKS_VALID_UNTIL = 'magmodules_reloadify/cart_restore/undated_links_valid_until';
     public const XML_PATH_DEBUG = '%s/general/debug';
     public const XML_PATH_EAN = '%s/attributes/ean';
     public const XML_PATH_NAME = '%s/attributes/name';
@@ -68,6 +69,13 @@ interface RepositoryInterface
      * @return bool
      */
     public function isEnabled(?int $storeId = null): bool;
+
+    /**
+     * Until when cart recovery links without an issue date work, as a timestamp. 0 when never.
+     *
+     * @return int
+     */
+    public function getUndatedLinksValidUntil(): int;
 
     /**
      * Check if debug mode is enabled

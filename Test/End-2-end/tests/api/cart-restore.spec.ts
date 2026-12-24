@@ -49,12 +49,12 @@ async function visit(request: APIRequestContext, url: string) {
  * abandoned quote back in use; neither may revive a quote that already became an order, and a
  * link that is missing or broken lands on the homepage instead of an error page.
  *
- * A visitor gets the quote itself only when it is theirs. A guest opening a customer's link gets a
- * new guest quote with the same items and the customer's quote is closed: Magento's guest cart
- * endpoints refuse a quote that belongs to a customer, so the cart page would otherwise stay empty.
+ * A visitor gets the quote itself only when it is known to be theirs: the logged in customer, or a
+ * guest whose session already holds it. Anyone else gets a new quote with the same items and without
+ * personal data, and the original is closed. The tests open every link in a new session.
  */
 test.describe('Cart restore link', () => {
-  test('an inactive quote becomes active again and the shopper lands on the cart', async ({ request }) => {
+  test('an inactive guest cart is restored as a copy and the shopper lands on the cart', async ({ request }) => {
     const quoteId = state().carts.guest.id;
     const url = await recoveryUrl(request, quoteId);
     deactivate(quoteId);
@@ -63,7 +63,7 @@ test.describe('Cart restore link', () => {
 
     expect(response.status, response.body.slice(0, 500)).toBe(302);
     expect(response.location).toContain('checkout/cart');
-    expect(quoteRow(quoteId).is_active).toBe('1');
+    expect(quoteRow(quoteId).is_active).toBe('0');
   });
 
   test("a customer's cart opened by a guest lands on the cart and the customer's quote is closed", async ({ request }) => {
@@ -101,7 +101,7 @@ test.describe('Cart restore Web API', () => {
   const restore = (request: APIRequestContext, encryptedId: string) =>
     new Rest(request, null).post(`V1/reloadify/restore-cart/${encodeURIComponent(encryptedId)}`);
 
-  test('an inactive quote becomes active again', async ({ request }) => {
+  test('a guest cart comes back as a copy without personal data', async ({ request }) => {
     const quoteId = state().carts.guest.id;
     let encryptedId = encryptedIdFrom(await recoveryUrl(request, quoteId));
     for (let attempt = 0; attempt < 30 && encryptedId.includes('/'); attempt++) {
@@ -112,8 +112,12 @@ test.describe('Cart restore Web API', () => {
     const response = await restore(request, encryptedId);
 
     expect(response.status, response.text.slice(0, 1000)).toBe(200);
-    expect(Number(response.body.id)).toBe(quoteId);
-    expect(quoteRow(quoteId).is_active).toBe('1');
+    expect(Number(response.body.id)).toBeGreaterThan(quoteId);
+    expect(response.body.items.length).toBeGreaterThan(0);
+    expect(quoteRow(quoteId).is_active).toBe('0');
+    expect(response.body.customer?.email ?? null).toBeNull();
+    expect(response.body).not.toHaveProperty('billing_address');
+    expect(response.body).not.toHaveProperty('extension_attributes');
   });
 
   test('an encrypted id that contains "/" is accepted in the path', async ({ request }) => {
@@ -125,8 +129,8 @@ test.describe('Cart restore Web API', () => {
 
     test.info().annotations.push({ type: 'encrypted id', description: encryptedId });
     expect(response.status, response.text.slice(0, 1000)).toBe(200);
-    expect(Number(response.body.id)).toBe(quoteId);
-    expect(quoteRow(quoteId).is_active).toBe('1');
+    expect(Number(response.body.id)).toBeGreaterThan(quoteId);
+    expect(quoteRow(quoteId).is_active).toBe('0');
   });
 
   test("a customer's cart restored anonymously comes back as a new guest cart with the same items", async ({ request }) => {

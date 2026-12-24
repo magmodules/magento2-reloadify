@@ -120,7 +120,7 @@ Reloadify synchroniseert standaard alleen zichtbare, ingeschakelde producten. Di
 - "Quote does not exist" melding
 
 **Oplossing:**
-1. Controleer of quote nog bestaat in database (quotes verlopen)
+1. Controleer of de link ouder is dan 30 dagen (links verlopen) en of de quote nog bestaat in database (quotes verlopen)
 2. Verifieer dat het link formaat overeenkomt met uw setup:
    - Standaard Magento: `/reloadify/cart/restore?id={encrypted}`
    - PWA: Uw aangepaste URL met `?id={encrypted}`

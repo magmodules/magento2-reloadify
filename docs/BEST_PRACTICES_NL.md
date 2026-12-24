@@ -22,6 +22,8 @@ Dit zijn de aanbevolen manieren om [Reloadify](https://www.magmodules.nl/magento
 
 ❌ Schakel de module niet uit terwijl Reloadify campagnes actief zijn - breekt e-mail links
 
+❌ Wijzig de `SameSite` instelling van de sessie-cookie niet - herstel links zijn gemaakt voor de standaard van Magento, `Lax`
+
 ❌ Map niet hetzelfde Magento attribuut naar meerdere Reloadify velden
 
 ❌ Gebruik geen volledige productafbeeldingen - medium resolutie (300-600px) laadt sneller in e-mails
@@ -75,7 +77,7 @@ PWA Settings:
 **Uw PWA moet:**
 1. De `?id={encrypted_quote_id}` parameter accepteren
 2. Het Reloadify winkelwagen herstel API endpoint aanroepen
-3. De winkelwagen sessie herbouwen in uw frontend
+3. De winkelwagen sessie herbouwen in uw frontend met het winkelwagen ID uit het antwoord - een herstelde winkelwagen kan een kopie met een nieuw ID zijn
 
 **Resultaat:** Verlaten winkelwagen e-mails linken naar uw PWA in plaats van Magento frontend.
 

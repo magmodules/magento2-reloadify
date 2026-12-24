@@ -16,14 +16,14 @@ Every Reloadify route except restore-cart requires Magmodules_Reloadify::webapi.
 
 ## Cart Restore (`api/cart-restore.spec.ts`)
 
-The link in the abandoned cart e-mail (reloadify/cart/restore?id=...) and its Web API counterpart for headless storefronts (POST /V1/reloadify/restore-cart/:encryptedId). Both put an abandoned quote back in use; neither may revive a quote that already became an order, and a link that is missing or broken lands on the homepage instead of an error page. A visitor gets the quote itself only when it is theirs. A guest opening a customer's link gets a new guest quote with the same items and the customer's quote is closed: Magento's guest cart endpoints refuse a quote that belongs to a customer, so the cart page would otherwise stay empty.
+The link in the abandoned cart e-mail (reloadify/cart/restore?id=...) and its Web API counterpart for headless storefronts (POST /V1/reloadify/restore-cart/:encryptedId). Both put an abandoned quote back in use; neither may revive a quote that already became an order, and a link that is missing or broken lands on the homepage instead of an error page. A visitor gets the quote itself only when it is known to be theirs: the logged in customer, or a guest whose session already holds it. Anyone else gets a new quote with the same items and without personal data, and the original is closed. The tests open every link in a new session.
 
-6. Cart restore link › an inactive quote becomes active again and the shopper lands on the cart
+6. Cart restore link › an inactive guest cart is restored as a copy and the shopper lands on the cart
 7. Cart restore link › a customer's cart opened by a guest lands on the cart and the customer's quote is closed
 8. Cart restore link › a quote that became an order stays inactive and the shopper lands on the homepage
 9. Cart restore link › a link without id redirects to the homepage without an error
 10. Cart restore link › a link with a garbage id redirects to the homepage without an error
-11. Cart restore Web API › an inactive quote becomes active again
+11. Cart restore Web API › a guest cart comes back as a copy without personal data
 12. Cart restore Web API › an encrypted id that contains "/" is accepted in the path
 13. Cart restore Web API › a customer's cart restored anonymously comes back as a new guest cart with the same items
 14. Cart restore Web API › a quote that became an order stays inactive

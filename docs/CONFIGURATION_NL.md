@@ -146,7 +146,9 @@ Het winkelwagen herstel endpoint van uw PWA.
 https://uw-pwa.com/restore-cart?id={encrypted_quote_id}
 ```
 
-Uw PWA roept dan de Reloadify API aan om de winkelwagen sessie te herstellen.
+Uw PWA roept dan de Reloadify API aan om de winkelwagen sessie te herstellen. Zonder klant-token bevat het antwoord geen naam, e-mailadres of adressen van de klant.
+
+**Geldigheid:** Een herstel link werkt tot 30 dagen nadat Reloadify hem heeft opgehaald.
 
 **Store view configuratie:** Als u store codes in URL's gebruikt, configureer verschillende PWA URL's per store view.
 
