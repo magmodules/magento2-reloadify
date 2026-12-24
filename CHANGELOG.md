@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.19.0]
+
+**Bugfixes:**
+* Cart recovery links are now accepted only when issued by the store, and expire after 30 days.
+* The cart restore Web API no longer returns personal data to callers without a customer token.
+
+**Compatibility:**
+* Magento 2.4.4 and higher
+* PHP 8.1 and higher
+
 ## [1.18.0]
 
 **Features:**
